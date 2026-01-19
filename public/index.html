@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SIS4 - CRUD Students</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>SIS4 - CRUD Students</h1>
+        <p class="muted">UI sederhana untuk input, update, delete, dan lihat data.</p>
+      </div>
+      <div class="badge" id="apiStatus">API: cek...</div>
+    </header>
+
+    <section class="card">
+      <h2>Form Siswa</h2>
+      <form id="studentForm" class="grid">
+        <input type="hidden" id="id" />
+
+        <label>
+          <span>Nama</span>
+          <input id="nama" placeholder="contoh: Andi" required />
+        </label>
+
+        <label>
+          <span>Kelas</span>
+          <input id="kelas" placeholder="contoh: XI-A" required />
+        </label>
+
+        <label>
+          <span>Jurusan (opsional)</span>
+          <input id="jurusan" placeholder="contoh: RPL" />
+        </label>
+
+        <div class="actions">
+          <button type="submit" id="btnSave">Simpan</button>
+          <button type="button" class="secondary" id="btnReset">Reset</button>
+        </div>
+      </form>
+      <div class="hint muted">
+        Tips: Klik tombol <b>Edit</b> di tabel untuk mengisi form otomatis.
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row">
+        <h2>Data Siswa</h2>
+        <div class="row">
+          <input id="search" class="search" placeholder="Cari nama/kelas/jurusan..." />
+          <button id="btnRefresh" class="secondary">Refresh</button>
+        </div>
+      </div>
+
+      <div class="tableWrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:72px;">ID</th>
+              <th>Nama</th>
+              <th style="width:120px;">Kelas</th>
+              <th style="width:140px;">Jurusan</th>
+              <th style="width:210px;">Dibuat</th>
+              <th style="width:170px;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tbody">
+            <tr><td colspan="6" class="muted">Memuat...</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="muted footerNote">
+        Endpoint: <code>/api/students</code>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Console</h2>
+      <pre id="console" class="console"></pre>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
