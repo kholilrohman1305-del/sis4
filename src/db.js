@@ -12,3 +12,18 @@ const pool = mysql.createPool({
 });
 
 module.exports = pool;
+// Tambahkan ini di bagian bawah db.js untuk tes koneksi awal
+pool.getConnection()
+    .then(connection => {
+        console.log("✅ BERHASIL TERHUBUNG KE DATABASE!");
+        connection.release();
+    })
+    .catch(err => {
+        console.error("❌ GAGAL KONEKSI DATABASE:");
+        console.error("Code:", err.code);
+        console.error("Message:", err.message);
+        // Penting: Cek apakah host/user terbaca benar
+        console.error("Mencoba connect ke:", process.env.DB_HOST, "sebagai", process.env.DB_USER);
+    });
+
+module.exports = pool;
